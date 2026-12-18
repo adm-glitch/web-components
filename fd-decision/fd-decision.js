@@ -103,7 +103,7 @@ function fdProps(Cls, attrs, json = []) {
 const fdDefine = (name, Cls) => { if (typeof customElements !== 'undefined' && !customElements.get(name)) customElements.define(name, Cls); };
 // fd-shared:end
 
-const DEC_ATTRS = ['company', 'name', 'question', 'why', 'minutes', 'options', 'suggest', 'state', 'answer', 'note-box', 'confirm', 'theme', 'answered-at', 'href', 'front', 'stale'];
+const DEC_ATTRS = ['company', 'name', 'question', 'why', 'minutes', 'options', 'suggest', 'state', 'answer', 'note-box', 'confirm', 'theme', 'answered-at', 'href', 'front', 'stale', 'compact'];
 
 const DEC_CSS = `
 :host{display:block;container-type:inline-size}
@@ -122,6 +122,8 @@ h3{font-size:var(--_fs-lg);font-weight:var(--_fw-strong);line-height:var(--_lh-t
 textarea{display:block;width:100%;min-height:72px;margin-top:var(--_sp-5);font:var(--_fw-regular) var(--_fs-md)/var(--_lh-text) var(--_ff);color:var(--_text);
  background:var(--_field-deep);border:var(--_st-hair) solid var(--_hover-line);border-radius:var(--_r-md);padding:var(--_sp-3) var(--_sp-4);resize:vertical}
 textarea:focus-visible{outline:var(--_sz-focus-ring) dashed var(--_focus);outline-offset:3px}
+/* compact (a card beside other content): the note box is one line until he types */
+:host([compact]) textarea:not(:focus):placeholder-shown{min-height:var(--_sz-target);height:var(--_sz-target);padding-block:var(--_sp-2);resize:none;overflow:hidden;white-space:nowrap}
 .opts{display:flex;flex-wrap:wrap;gap:var(--_sp-3);margin-top:var(--_sp-5)}.opts:focus{outline:none}
 @container (max-width: 480px){.opts .btn{flex:1 1 40%}}
 .btn.chosen:disabled{color:var(--_text);border-color:var(--_muted)}
