@@ -101,7 +101,7 @@ function fdProps(Cls, attrs, json = []) {
 const fdDefine = (name, Cls) => { if (typeof customElements !== 'undefined' && !customElements.get(name)) customElements.define(name, Cls); };
 // fd-shared:end
 
-const LOOK_ATTRS = ['company', 'name', 'question', 'why', 'imgs', 'state', 'minutes', 'theme'];
+const LOOK_ATTRS = ['company', 'name', 'question', 'why', 'imgs', 'state', 'minutes', 'theme', 'compact'];
 
 const LOOK_CSS = `
 :host{display:block;container-type:inline-size}
@@ -121,6 +121,9 @@ textarea{display:block;width:100%;min-height:168px;margin-top:var(--_sp-4);font:
  background:var(--_field-deep);border:var(--_st-hair) solid var(--_hover-line);border-radius:var(--_r-md);padding:var(--_sp-4);resize:vertical}
 textarea:focus-visible{outline:var(--_sz-focus-ring) dashed var(--_focus);outline-offset:3px}
 .send{display:flex;justify-content:flex-end;margin-top:var(--_sp-3)}
+/* compact (a card beside other content): the comment box is one line until he types; Send shows once there is something to send */
+:host([compact]) textarea:not(:focus):placeholder-shown{min-height:var(--_sz-target);height:var(--_sz-target);padding-block:var(--_sp-2);resize:none;overflow:hidden;white-space:nowrap}
+:host([compact]) textarea:not(:focus):placeholder-shown + .send:has(.btn:disabled){display:none}
 .done{display:flex;align-items:center;gap:var(--_sp-4);margin-top:var(--_sp-5);font-size:var(--_fs-md);animation:fdin var(--_d-enter) var(--_e-out) both}
 .done span{flex:1}.done:focus{outline:none}
 dialog{border:0;padding:0;background:var(--_field-deep);color:var(--_text);max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:auto}
@@ -157,13 +160,13 @@ class FdLook extends HTMLElement {
       foot = `<div class="done" role="status" tabindex="-1"><span>Sent${s.like === true ? ' · Like' : s.like === false ? ' · Don’t like' : ''}${s.text ? ` · “${fdEsc(s.text)}”` : ''}</span><button type="button" class="btn" data-change>Change</button></div>`;
     } else {
       foot = `<div class="react" role="group" aria-label="Your reaction (optional)"><button type="button" class="btn" data-like="1" aria-pressed="${this._like === true}">Like</button><button type="button" class="btn" data-like="0" aria-pressed="${this._like === false}">Don’t like</button></div>`
-        + `<textarea part="comment" aria-label="What do you see? What would you change?" placeholder="What do you see? What would you change? (as long as you like)">${fdEsc(this._text)}</textarea>`
+        + `<textarea part="comment" aria-label="What do you see? What would you change?" placeholder="${this.hasAttribute('compact') ? 'What would you change?' : 'What do you see? What would you change? (as long as you like)'}">${fdEsc(this._text)}</textarea>`
         + `<div class="send"><button type="button" class="btn" part="send">Send</button></div>`;
     }
     this.shadowRoot.innerHTML = `<style>${FD_CSS}${LOOK_CSS}</style>`
       + `<h3 part="question">${fdEsc(this.getAttribute('question') || '')}</h3><div class="meta">${meta}</div>`
       + (why ? `<p class="why">${fdEsc(why)}</p>` : '')
-      + `<div class="imgs" part="images">${imgs.map((im, i) => `<figure><button type="button" data-i="${i}" aria-label="Open full size: ${fdEsc(im.alt || im.label || '')}"><img src="${fdEsc(im.src)}" alt="${fdEsc(im.alt || '')}" loading="lazy"></button>${im.label ? `<figcaption>${fdEsc(im.label)} · tap to open full size</figcaption>` : ''}</figure>`).join('')}</div>`
+      + `<div class="imgs" part="images">${imgs.map((im, i) => `<figure><button type="button" data-i="${i}" aria-label="Open full size: ${fdEsc(im.alt || im.label || '')}"><img src="${fdEsc(im.src)}" alt="${fdEsc(im.alt || '')}" loading="lazy"></button>${im.label ? `<figcaption>${fdEsc(im.label)}</figcaption>` : ''}</figure>`).join('')}</div>`
       + foot
       + `<dialog part="zoom" aria-label="Full size image"><button type="button" class="btn close">Close</button><img alt=""></dialog>`;
     const sr = this.shadowRoot, dlg = sr.querySelector('dialog');

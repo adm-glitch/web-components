@@ -25,6 +25,7 @@ Every attribute is also a camelCase property.
 | `minutes` | number | — | About how long. |
 | `state` | open · sent | open | Set by the card. |
 | `theme` | dark · light | page / OS | Pins the theme. |
+| `compact` | boolean | off | One-line comment box until he types; Send shows once there is something to send. |
 
 ## Events
 

@@ -29,6 +29,7 @@ Every attribute is also a camelCase property.
 | `options` | JSON array or comma list | ["No","Yes"] | The options. Also a property. |
 | `suggest` | option | — | Friday's recommendation: outline + "Friday suggests …". |
 | `note-box` | boolean | off | Shows an optional note for Friday; it travels with the answer. |
+| `compact` | boolean | off | The note box is one line until he types (a card beside other content). |
 | `state` | open · busy · answered | open | Set by the card; the host sets it after a confirm. |
 | `answer` | option | — | The chosen option. |
 | `confirm` | boolean | off | A click only sets busy. |
